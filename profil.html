@@ -10,12 +10,21 @@
     .grid-container {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      grid-template-areas: "header header header" "sidebar main main" "footer footer footer";
+      grid-template-areas:
+        "header header header"
+        "sidebar main main"
+        "footer footer footer";
       gap: 16px;
       max-width: 1000px;
       margin: 0 auto;
     }
-    .grid-item { background: #fff; border: 2px solid #f8bbd0; border-radius: 12px; padding: 20px; box-shadow: 0 4px 10px rgba(233, 30, 99, 0.08); }
+    .grid-item {
+      background: #fff;
+      border: 2px solid #f8bbd0;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(233, 30, 99, 0.08);
+    }
     .header { grid-area: header; background: #ec407a; color: #fff; text-align: center; border: none; }
     .sidebar { grid-area: sidebar; background: #fce4ec; }
     .main { grid-area: main; line-height: 1.8; }
@@ -25,7 +34,10 @@
     .sidebar a { display: block; text-decoration: none; color: #4a2333; font-weight: 500; padding: 4px 10px; border-radius: 8px; }
     .sidebar a:hover, .sidebar a.active { background: #ec407a; color: #fff; }
     @media (max-width: 768px) {
-      .grid-container { grid-template-columns: 1fr; grid-template-areas: "header" "sidebar" "main" "footer"; }
+      .grid-container {
+        grid-template-columns: 1fr;
+        grid-template-areas: "header" "sidebar" "main" "footer";
+      }
     }
   </style>
 </head>
