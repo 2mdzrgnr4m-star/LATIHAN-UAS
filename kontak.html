@@ -1,1 +1,61 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak - Latihan UAS</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #fff0f5; color: #4a2333; padding: 20px; }
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-areas: "header header header" "sidebar main main" "footer footer footer";
+      gap: 16px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .grid-item { background: #fff; border: 2px solid #f8bbd0; border-radius: 12px; padding: 20px; box-shadow: 0 4px 10px rgba(233, 30, 99, 0.08); }
+    .header { grid-area: header; background: #ec407a; color: #fff; text-align: center; border: none; }
+    .sidebar { grid-area: sidebar; background: #fce4ec; }
+    .main { grid-area: main; line-height: 1.8; }
+    .footer { grid-area: footer; background: #f48fb1; color: #fff; text-align: center; font-size: 14px; border: none; }
+    h2, h3 { margin-bottom: 10px; }
+    .sidebar ul { list-style: none; line-height: 2.2; }
+    .sidebar a { display: block; text-decoration: none; color: #4a2333; font-weight: 500; padding: 4px 10px; border-radius: 8px; }
+    .sidebar a:hover, .sidebar a.active { background: #ec407a; color: #fff; }
+    @media (max-width: 768px) {
+      .grid-container { grid-template-columns: 1fr; grid-template-areas: "header" "sidebar" "main" "footer"; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-container">
+    <header class="grid-item header">
+      <h1>Hubungi Saya</h1>
+      <p><strong>Repasha Salwa</strong> | NIM: E030426148 | Bisnis Digital 1D</p>
+    </header>
+
+    <aside class="grid-item sidebar">
+      <h3>Menu Navigasi</h3>
+      <ul>
+        <li><a href="index.html">🏠 Beranda</a></li>
+        <li><a href="profil.html">👤 Profil</a></li>
+        <li><a href="proyek.html">📂 Proyek UAS</a></li>
+        <li><a href="kontak.html" class="active">✉️ Kontak</a></li>
+      </ul>
+    </aside>
+
+    <main class="grid-item main">
+      <h2>Informasi Kontak</h2>
+      <p><strong>Email Akademik:</strong> cuakscantika@gmail.com</p>
+      <p><strong>Asal:</strong> Banjarmasin</p>
+    </main>
+
+    <footer class="grid-item footer">
+      <p>&copy; 2026 Repasha Salwa - Repository LATIHAN-UAS</p>
+    </footer>
+  </div>
+</body>
+</html>
