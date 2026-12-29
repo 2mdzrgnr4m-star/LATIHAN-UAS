@@ -105,6 +105,56 @@
       display: block;
     }
 
+    .beranda-view {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .beranda-view.active {
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fce4ec;
+      color: #ad1457;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mini-box {
+      background: #fff5f8;
+      border: 1px solid #f8bbd0;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    .switch-btn {
+      margin-top: 14px;
+      background: #ec407a;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .switch-btn:hover {
+      background: #d81b60;
+    }
+
     .card {
       text-align: center;
       transition: transform 0.2s ease;
@@ -126,6 +176,10 @@
           "card2"
           "card3"
           "footer";
+      }
+
+      .mini-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -150,11 +204,40 @@
 
     <main class="grid-item main">
       <section id="beranda" class="page-section active">
-        <h2>Beranda — LATIHAN-UAS</h2>
-        <p>
-          Ini adalah tampilan utama <strong>Beranda</strong> menggunakan CSS Grid Layout.
-          Klik menu di sebelah kiri untuk berpindah ke Profil, Proyek UAS, atau Kontak.
-        </p>
+        <div class="beranda-view active" data-view="0">
+          <span class="badge">Tampilan Beranda 1 / 3</span>
+          <h2>Beranda Utama — LATIHAN-UAS</h2>
+          <p>
+            Layout ini pakai <strong>CSS Grid</strong> dengan area terpisah untuk header, sidebar,
+            konten utama, kartu materi, dan footer. Klik <strong>Beranda</strong> lagi buat ganti tampilan.
+          </p>
+          <div class="mini-grid">
+            <div class="mini-box"><strong>Status:</strong> Live di GitHub Pages</div>
+            <div class="mini-box"><strong>Responsif:</strong> Laptop &amp; HP</div>
+          </div>
+        </div>
+
+        <div class="beranda-view" data-view="1">
+          <span class="badge">Tampilan Beranda 2 / 3</span>
+          <h2>Ringkasan Latihan UAS</h2>
+          <p>Fokus halaman ini adalah kerapian struktur semantik dan pembagian kolom grid.</p>
+          <div class="mini-grid">
+            <div class="mini-box">✅ <code>index.html</code> tersimpan</div>
+            <div class="mini-box">✅ Branch <code>main</code> aktif</div>
+          </div>
+        </div>
+
+        <div class="beranda-view" data-view="2">
+          <span class="badge">Tampilan Beranda 3 / 3</span>
+          <h2>Catatan Cepat</h2>
+          <p>Kalau edit kode di GitHub belum langsung kelihatan, tunggu ~1 menit lalu tekan <code>Ctrl + Shift + R</code>.</p>
+          <div class="mini-grid">
+            <div class="mini-box"><strong>Repo:</strong> LATIHAN-UAS</div>
+            <div class="mini-box"><strong>Tema:</strong> Pink Grid</div>
+          </div>
+        </div>
+
+        <button type="button" class="switch-btn" id="nextBerandaBtn">↻ Ganti Tampilan Beranda</button>
       </section>
 
       <section id="profil" class="page-section">
@@ -199,6 +282,15 @@
   <script>
     const buttons = document.querySelectorAll('.nav-btn');
     const sections = document.querySelectorAll('.page-section');
+    const berandaViews = document.querySelectorAll('.beranda-view');
+    const nextBerandaBtn = document.getElementById('nextBerandaBtn');
+    let berandaIndex = 0;
+
+    function showBerandaView(index) {
+      berandaViews.forEach((view, i) => {
+        view.classList.toggle('active', i === index);
+      });
+    }
 
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -209,7 +301,17 @@
 
         btn.classList.add('active');
         document.getElementById(targetId).classList.add('active');
+
+        if (targetId === 'beranda') {
+          berandaIndex = (berandaIndex + 1) % berandaViews.length;
+          showBerandaView(berandaIndex);
+        }
       });
+    });
+
+    nextBerandaBtn.addEventListener('click', () => {
+      berandaIndex = (berandaIndex + 1) % berandaViews.length;
+      showBerandaView(berandaIndex);
     });
   </script>
 
