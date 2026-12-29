@@ -18,7 +18,6 @@
       padding: 20px;
     }
 
-    /* Container utama menggunakan CSS Grid */
     .grid-container {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -79,14 +78,31 @@
       line-height: 2;
     }
 
-    .sidebar a {
-      text-decoration: none;
+    .sidebar button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
       color: #4a2333;
+      font-size: 15px;
       font-weight: 500;
+      cursor: pointer;
     }
 
-    .sidebar a:hover {
-      color: #ec407a;
+    .sidebar button:hover,
+    .sidebar button.active {
+      background-color: #ec407a;
+      color: #ffffff;
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
     }
 
     .card {
@@ -99,7 +115,6 @@
       background-color: #fff5f8;
     }
 
-    /* Responsif untuk layar HP */
     @media (max-width: 768px) {
       .grid-container {
         grid-template-columns: 1fr;
@@ -126,20 +141,39 @@
     <aside class="grid-item sidebar">
       <h3>Menu Navigasi</h3>
       <ul>
-        <li><a href="#">🏠 Beranda</a></li>
-        <li><a href="#">👤 Profil</a></li>
-        <li><a href="#">📂 Proyek UAS</a></li>
-        <li><a href="#">✉️ Kontak</a></li>
+        <li><button type="button" class="nav-btn active" data-target="beranda">🏠 Beranda</button></li>
+        <li><button type="button" class="nav-btn" data-target="profil">👤 Profil</button></li>
+        <li><button type="button" class="nav-btn" data-target="proyek">📂 Proyek UAS</button></li>
+        <li><button type="button" class="nav-btn" data-target="kontak">✉️ Kontak</button></li>
       </ul>
     </aside>
 
     <main class="grid-item main">
-      <h2>Selamat Datang di LATIHAN-UAS</h2>
-      <p>
-        Halaman ini dibuat menggunakan <strong>CSS Grid Layout</strong> sebagai persiapan
-        Latihan UAS Pemrograman Web. Tata letak ini responsif dan otomatis menyesuaikan
-        ukuran layar laptop maupun smartphone.
-      </p>
+      <section id="beranda" class="page-section active">
+        <h2>Beranda — LATIHAN-UAS</h2>
+        <p>
+          Ini adalah tampilan utama <strong>Beranda</strong> menggunakan CSS Grid Layout.
+          Klik menu di sebelah kiri untuk berpindah ke Profil, Proyek UAS, atau Kontak.
+        </p>
+      </section>
+
+      <section id="profil" class="page-section">
+        <h2>Profil Mahasiswa</h2>
+        <p><strong>Nama:</strong> Repasha Salwa</p>
+        <p><strong>NIM:</strong> E030426148</p>
+        <p><strong>Kelas:</strong> Bisnis Digital 1D</p>
+        <p><strong>Kota Asal:</strong> Banjarmasin</p>
+      </section>
+
+      <section id="proyek" class="page-section">
+        <h2>Proyek UAS</h2>
+        <p>Repository: <strong>LATIHAN-UAS</strong> yang di-host menggunakan GitHub Pages.</p>
+      </section>
+
+      <section id="kontak" class="page-section">
+        <h2>Kontak</h2>
+        <p>Email akademik: <strong>cuakscantika@gmail.com</strong></p>
+      </section>
     </main>
 
     <div class="grid-item card card1">
@@ -161,6 +195,23 @@
       <p>&copy; 2026 Repasha Salwa - Repository LATIHAN-UAS</p>
     </footer>
   </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('.page-section');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+
+        buttons.forEach((b) => b.classList.remove('active'));
+        sections.forEach((s) => s.classList.remove('active'));
+
+        btn.classList.add('active');
+        document.getElementById(targetId).classList.add('active');
+      });
+    });
+  </script>
 
 </body>
 </html>
